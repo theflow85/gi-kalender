@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Manueller Rauchtest: ruft fetch() für alle Quellen aus sources.yaml auf.
+# Keine Secrets, kein State. Ins Log kommen nur Zahlen, nie Posttexte.
+name: smoke
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Paket installieren
+        run: pip install .
+
+      - name: fetch() für alle Quellen
+        env:
+          # Bei einer Nicht-Editable-Installation zeigt der Default nicht ins Repo.
+          SOURCES_PATH: ${{ github.workspace }}/sources.yaml
+        run: |
+          python - <<'EOF'
+          import sys
+
+          from gi_kalender import config
+          from gi_kalender.sources import FetchError, adapter_for
+
+          settings = config.load_sources()
+          failed = []
+          for source in settings.sources:
+              try:
+                  posts = adapter_for(source, settings).fetch()
+              except FetchError as exc:
+                  print(f"{source.id}: FEHLER {type(exc).__name__}: {exc}")
+                  failed.append(source.id)
+                  continue
+              newest = max(int(p.post_id) for p in posts)
+              images = sum(len(p.image_urls) for p in posts)
+              print(f"{source.id}: {len(posts)} Posts, neueste Post-ID {newest}, {images} Bilder")
+          sys.exit(1 if failed else 0)
+          EOF

@@ -1,0 +1,170 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Regulärer Lauf: Quellen abrufen, Termine extrahieren, State und Feeds veröffentlichen.
+# State liegt im privaten Repo <owner>/gi-kalender-state, die Feeds im öffentlichen Repo
+# <owner>/gi-kalender-feed (GitHub Pages). Beide werden mit dem Secret PUSH_TOKEN ausgecheckt.
+# Ins Log kommen nur Zahlen, nie Posttexte.
+#
+# Stündlich: Liefert keine Quelle einen neuen Post, endet der Lauf nach dem Abruf und der Prüfung
+# der Quellposts ohne LLM, ohne Feeds und ohne Commits ("keine neuen Posts"). Gelöschte Quellposts
+# nehmen ihre Events trotzdem sofort aus den Feeds; einmal am Tag werden die Feeds neu erzeugt.
+#
+# Notbremse: Manuell mit dem Eingang "sperren" (Event-UID oder Quellen-ID aus sources.yaml)
+# gestartet, trägt der Lauf den Eintrag in state/optout.yaml ein und baut die Feeds sofort neu
+# (ohne Abruf, ohne LLM).
+#
+# Meldungen: Werden Events gesperrt (problematischer Inhalt, gelöschter Quellpost, Opt-out),
+# stehen UID, Datum, Quelle und Grund in der Job-Summary (ohne Titel), der Schritt "Lauf" gibt
+# eine Warnung aus, und der Lauf legt ein Issue im privaten State-Repo an (mit Titel, nie mit
+# Posttext). Dafür braucht PUSH_TOKEN dort Schreibrecht auf Issues.
+#
+# Fällt eine Quelle aus oder scheitert eine Extraktion, endet der Schritt "Lauf" mit Exit-Code 1.
+# Die übrigen Quellen werden trotzdem gespeichert und veröffentlicht; der Workflow-Lauf erscheint
+# danach als fehlgeschlagen.
+name: run
+
+on:
+  schedule:
+    # Stündlich von 6 bis 20 Uhr UTC. Nicht zur vollen Stunde: dann verzögert GitHub geplante
+    # Läufe am stärksten.
+    - cron: "17 6-20 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Höchstens so viele neue Posts je Quelle (leer = alle)"
+        required: false
+        default: ""
+      sperren:
+        description: "Notbremse: Event-UID oder Quellen-ID sperren und Feeds sofort neu bauen"
+        required: false
+        default: ""
+
+concurrency:
+  group: run
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write # nur für den letzten Schritt (Cron aktiv halten)
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # Bei einer Nicht-Editable-Installation zeigt der Default nicht ins Repo.
+      SOURCES_PATH: ${{ github.workspace }}/sources.yaml
+      STATE_DIR: ${{ github.workspace }}/state
+      # Nicht ./feed: Das Feed-Repo wird erst nach dem Lauf dorthin ausgecheckt. (Der
+      # runner-Kontext ist auf Job-Ebene nicht erlaubt, daher nicht runner.temp.)
+      FEED_DIR: ${{ github.workspace }}/feed-out
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      # Vor dem State-Checkout: PUSH_TOKEN liegt während pip install nicht auf der Platte.
+      - name: Paket installieren
+        run: pip install .
+
+      - name: State-Repo auschecken
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/gi-kalender-state
+          token: ${{ secrets.PUSH_TOKEN }}
+          path: state
+
+      - name: Lauf
+        id: run
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LIMIT: ${{ inputs.limit }}
+          SPERREN: ${{ inputs.sperren }}
+          # Text für das Issue im State-Repo; existiert nur, wenn Events gesperrt wurden.
+          ALERT_PATH: ${{ runner.temp }}/meldungen.md
+        run: |
+          if [ -n "$SPERREN" ]; then
+            python -m gi_kalender sperren "$SPERREN"
+          else
+            python -m gi_kalender run ${LIMIT:+--limit "$LIMIT"}
+          fi
+
+      # Auch nach einem Teilausfall (Exit-Code 1) speichern und veröffentlichen.
+      - name: State committen und pushen
+        if: ${{ !cancelled() && (steps.run.outcome == 'success' || steps.run.outcome == 'failure') }}
+        working-directory: state
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "State unverändert"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Lauf ${GITHUB_RUN_ID}"
+          git push -q
+
+      # Einmal je Lauf mit gesperrten oder gelöschten Events. Das State-Repo ist privat; der Text
+      # enthält Titel, Datum, Quelle und Grund, nie Posttext.
+      - name: Issue im State-Repo anlegen
+        if: ${{ !cancelled() && (steps.run.outcome == 'success' || steps.run.outcome == 'failure') }}
+        env:
+          GH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+          ALERT_PATH: ${{ runner.temp }}/meldungen.md
+          STATE_REPO: ${{ github.repository_owner }}/gi-kalender-state
+        run: |
+          if [ ! -f "$ALERT_PATH" ]; then
+            echo "Keine gesperrten oder gelöschten Events"
+            exit 0
+          fi
+          gh api -X POST "repos/${STATE_REPO}/issues" \
+            -f title="gi-kalender: Termine gesperrt oder gelöscht ($(date -u +%Y-%m-%d))" \
+            -f body="$(cat "$ALERT_PATH")" \
+            --silent
+
+      - name: Feed-Repo auschecken
+        if: ${{ !cancelled() && (steps.run.outcome == 'success' || steps.run.outcome == 'failure') }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/gi-kalender-feed
+          token: ${{ secrets.PUSH_TOKEN }}
+          path: feed
+
+      # Kopiert alle erzeugten Dateien (Feeds, index.html, termine.json, termine.xml) und löscht
+      # .ics-Dateien, die nicht mehr erzeugt werden (z. B. Kanal-Feed einer entfernten Quelle).
+      - name: Feeds kopieren, committen und pushen
+        if: ${{ !cancelled() && (steps.run.outcome == 'success' || steps.run.outcome == 'failure') }}
+        run: |
+          if [ ! -f "$FEED_DIR/giessen.ics" ] || [ ! -f "$FEED_DIR/giessen-unsicher.ics" ]; then
+            echo "Keine Feeds erzeugt (keine neuen Posts), nichts zu veröffentlichen"
+            exit 0
+          fi
+          shopt -s nullglob
+          cd feed
+          for old in *.ics; do
+            if [ ! -f "$FEED_DIR/$old" ]; then
+              git rm -q -- "$old"
+            fi
+          done
+          cp -- "$FEED_DIR"/* .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Feeds unverändert"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Feeds aktualisiert"
+          git push -q
+
+      # GitHub deaktiviert Cron-Workflows öffentlicher Repos nach 60 Tagen ohne Repo-Aktivität.
+      # Der API-Aufruf hält ihn aktiv, ohne Dummy-Commit und ohne fremde Action.
+      - name: Cron aktiv halten
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/run.yml/enable"

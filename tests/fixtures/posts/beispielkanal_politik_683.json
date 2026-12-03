@@ -1,0 +1,22 @@
+{
+  "source_id": "beispielkanal_politik",
+  "post_id": "683",
+  "permalink": "https://t.me/beispielkanal_politik/683",
+  "posted_at": "2026-11-28T11:01:30+00:00",
+  "text": "Via: Bündnis \"Beispielstadt für alle\"\n\nSeit fast zwei Jahren setzen wir uns für bezahlbare Räume\nfür Initiativen ein. Das Atelier Farbfleck in Gießen\nteilt seine Räume schon jetzt mit Gruppen, die sonst keinen Ort\nhätten, und hält so die Miete\nniedrig.\n\nAn das grundsätzliche Problem fehlender Räume in\nder Innenstadt (kaum Leerstand, hohe Mieten, lange\nWartelisten bei der Stadt)\nkommen wir so leider nicht ran. Wir müssen auch auf anderen Wegen\npolitisch für offene Räume als Teil einer lebendigen\nStadt eintreten.\n\nAlso: kommt zum nächsten Bündnistreffen, damit wir gemeinsam die\nnächsten Aktionen planen können!\n\nDonnerstag, 3.12.26, 19 Uhr im \"Atelier Farbfleck\" in der Lindenhofer\nStraße 115",
+  "image_urls": [
+    "https://cdn4.telesco.pe/file/ERFUNDEN-politik-06.jpg"
+  ],
+  "category": "termin",
+  "expected_events": [
+    {
+      "title": "Bündnistreffen: Beispielstadt für alle",
+      "start": "2026-12-03T19:00",
+      "end": null,
+      "location": "Atelier Farbfleck, Lindenhofer Straße 115, Gießen",
+      "rrule": null,
+      "from": "text+image"
+    }
+  ],
+  "notes": "ERFUNDEN (Nachbau mit gleicher Struktur). Datum '3.12.26' mit zweistelligem Jahr; harte Zeilenumbrüche mitten im Satz und in der Adresse; Termin steht am Ende des Texts. Steht auch im HTML-Nachbau."
+}

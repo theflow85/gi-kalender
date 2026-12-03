@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Vorlage für state/optout.yaml im privaten State-Repo.
+# Echte Einträge gehören NUR ins State-Repo, nie in dieses Code-Repo.
+#
+# Opt-out ist dreistufig:
+#   1. Hashtag #nichtimkalender im Post (wird automatisch erkannt, kein Eintrag nötig)
+#   2. blocked_senders: alle Posts dieser Absender werden ignoriert, ihre gespeicherten Events
+#      gesperrt (auch zusammengeführte, an denen die Quelle beteiligt ist)
+#   3. blocked_event_uids: einzelne Events werden aus allen Feeds entfernt
+#
+# Schnell eintragen: run.yml manuell starten, Eingang "sperren" = UID oder Quellen-ID aus
+# sources.yaml. Der Lauf schreibt die Datei neu (sortiert; Kommentare gehen dabei verloren) und
+# baut die Feeds sofort neu.
+
+# Absender-Kennungen, z. B. "telegram_public:kanalname" oder ein Signaturname.
+blocked_senders: []
+#  - telegram_public:beispielkanal
+
+# UIDs einzelner Events (siehe UID-Feld im ICS-Feed).
+blocked_event_uids: []
+#  - 0123456789abcdef@gi-kalender

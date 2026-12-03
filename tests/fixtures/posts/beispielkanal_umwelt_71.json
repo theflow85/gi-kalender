@@ -1,0 +1,22 @@
+{
+  "source_id": "beispielkanal_umwelt",
+  "post_id": "71",
+  "permalink": "https://t.me/beispielkanal_umwelt/71",
+  "posted_at": "2025-08-11T20:49:00+00:00",
+  "text": "Im August gibt es wieder einen Filmabend unter freiem Himmel. 🎥\nMerkt euch schon mal das Datum - weitere Infos folgen.",
+  "image_urls": [
+    "https://cdn4.telesco.pe/file/ERFUNDEN-umwelt-71-1.jpg"
+  ],
+  "category": "sharepic",
+  "expected_events": [
+    {
+      "title": "Open-Air-Filmabend",
+      "start": "2025-08-26T20:30",
+      "end": null,
+      "location": "Wiese am Beispielturm",
+      "rrule": null,
+      "from": "image"
+    }
+  ],
+  "notes": "ERFUNDEN (Nachbau mit gleicher Struktur). Text nennt nur 'im August' ohne Datum; Datum, Uhrzeit und Ort stehen nur auf dem Sharepic."
+}

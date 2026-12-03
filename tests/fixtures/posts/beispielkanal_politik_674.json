@@ -1,0 +1,31 @@
+{
+  "source_id": "beispielkanal_politik",
+  "post_id": "674",
+  "permalink": "https://t.me/beispielkanal_politik/674",
+  "posted_at": "2026-11-18T12:10:19+00:00",
+  "text": "Via: Beispielbündnis\n\nKomm heute Abend zum Transpi-Malen für die Kundgebung am Freitag vorbei, los gehts ab 17:30. Anders als voher angekündigt bleiben wir im Nachbarschfatsraum.\n\nUnd wenn du keine Lust mehr auf reines Rumstehen hast: morgen gibt es einen Workshop für kreative Aktionen, um 18 Uhr im Café Beispiel.",
+  "image_urls": [
+    "https://cdn4.telesco.pe/file/ERFUNDEN-politik-04.jpg",
+    "https://cdn4.telesco.pe/file/ERFUNDEN-politik-05.jpg"
+  ],
+  "category": "mehrere_termine",
+  "expected_events": [
+    {
+      "title": "Transparente malen",
+      "start": "2026-11-18T17:30",
+      "end": null,
+      "location": "Nachbarschaftsraum, Musterweg 22, Gießen",
+      "rrule": null,
+      "from": "text+image"
+    },
+    {
+      "title": "Workshop kreative Aktionen",
+      "start": "2026-11-19T18:00",
+      "end": null,
+      "location": "Café Beispiel, Musterweg 31, Gießen",
+      "rrule": null,
+      "from": "text+image"
+    }
+  ],
+  "notes": "ERFUNDEN (Nachbau mit gleicher Struktur). Zwei Termine in einem Post ('heute Abend' und 'morgen'); Adressen nur auf den beiden Album-Bildern. Die Kundgebung 'am Freitag' hat weder Ort noch Uhrzeit und ergibt kein Event. Tippfehler ('voher', 'Nachbarschfatsraum') wie im Original-Muster. Steht auch im HTML-Nachbau."
+}

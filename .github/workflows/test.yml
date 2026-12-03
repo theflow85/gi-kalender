@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Tests und Linter bei jedem Pull Request.
+name: test
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Paket installieren
+        run: pip install -e '.[dev]'
+
+      - name: pytest
+        run: python -m pytest
+
+      - name: ruff
+        run: |
+          ruff check .
+          ruff format --check .
+
+      # Prüft die Workflows (Syntax, Kontexte, Ausdrücke; mit shellcheck auch die run-Skripte).
+      # Gepinnt auf den Commit von actionlint v1.7.12; go prüft die Prüfsumme des Moduls.
+      - name: actionlint
+        env:
+          ACTIONLINT_SHA: 914e7df21a07ef503a81201c76d2b11c789d3fca # v1.7.12
+        run: |
+          go install "github.com/rhysd/actionlint/cmd/actionlint@${ACTIONLINT_SHA}"
+          "$(go env GOPATH)/bin/actionlint" -color

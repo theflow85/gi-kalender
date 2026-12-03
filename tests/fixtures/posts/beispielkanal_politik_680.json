@@ -1,0 +1,20 @@
+{
+  "source_id": "beispielkanal_politik",
+  "post_id": "680",
+  "permalink": "https://t.me/beispielkanal_politik/680",
+  "posted_at": "2026-11-27T11:00:46+00:00",
+  "text": "Via: Nachbarschaftscafé Beispiel\n\nWir sind ein offenes Café für Nachbarinnen in Giessen und suchen neue Ehrenamtliche!\n\nIn dieser Messenger-Gruppe erfährst du, was wir freitags planen: [Link entfernt]\n\nEinfach vorbeikommen und Interesse an Mitarbeit bekunden oder unter [E-Mail] melden!\n\nDas Café:\n\nFindet jeden Freitag von 15-17 Uhr im Zentrum von Gießen statt. Ehrenamtliche sind nach eigenen Kapazitäten an 1-2 Freitagen pro Monat dabei, kochen Kaffee und sorgen für eine freundliche Atmosphäre. Du musst nicht jeden Freitag Zeit haben und keine Vorkenntnisse mitbringen!",
+  "image_urls": [],
+  "category": "rrule",
+  "expected_events": [
+    {
+      "title": "Nachbarschaftscafé",
+      "start": "2026-11-27T15:00",
+      "end": "2026-11-27T17:00",
+      "location": "Zentrum von Gießen",
+      "rrule": "FREQ=WEEKLY;BYDAY=FR",
+      "from": "text"
+    }
+  ],
+  "notes": "ERFUNDEN (Nachbau mit gleicher Struktur). Mehrdeutig: 'findet jeden Freitag von 15-17 Uhr statt' (RRULE), Ort nur vage ('im Zentrum'), Post vom Freitag 11 Uhr UTC, daher erster Termin evtl. heute. Erwartung: unsicher. Messenger-Link und Mailadresse sind gescrubbt. Steht auch im HTML-Nachbau."
+}

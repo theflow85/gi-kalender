@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Quellen für die Offline-Tests. ERFUNDEN: Alle Kanäle, IDs und Namen sind ausgedacht
+# (beispielkanal_*); sie bilden nur die Eigenheiten echter Konfigurationen nach (Username in
+# gemischter Schreibweise, Kürzel aus Abkürzung, Anfangsbuchstaben oder Bindestrich-Namen).
+# beispielkanal_umwelt liefert nur Fixtures (wie eine Quelle, die nicht mehr abgerufen wird).
+
+sources:
+  - id: beispielkanal_politik
+    type: telegram_public
+    username: beispielkanal_politik
+    name: Lahntal Leben Gießen
+    kategorie: Politik
+  - id: beispielkanal_klima
+    type: telegram_public
+    username: Beispielkanal_Klima
+    name: KLB Gießen
+    kategorie: Klima/Umwelt
+  - id: beispielkanal_kueche
+    type: telegram_public
+    username: beispielkanal_kueche
+    name: Kü-Bé
+    kategorie: Soziales
+  - id: beispielkanal_technik
+    type: telegram_public
+    username: beispielkanal_technik
+    name: TKB Gießen
+    kategorie: Kultur
+  # Nur für die Fixtures unter posts/ und html/ (wird nicht abgerufen).
+  - id: beispielkanal_umwelt
+    type: telegram_public
+    username: beispielkanal_umwelt
+    name: Grünkreis Gießen
+    kategorie: Klima/Umwelt
+
+public_handles: []
+
+output:
+  contact: https://example.org/kontakt
+  feed_url: https://example.org/feeds/

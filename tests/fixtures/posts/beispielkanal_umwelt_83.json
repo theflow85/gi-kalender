@@ -1,0 +1,22 @@
+{
+  "source_id": "beispielkanal_umwelt",
+  "post_id": "83",
+  "permalink": "https://t.me/beispielkanal_umwelt/83",
+  "posted_at": "2026-08-11T18:46:18+00:00",
+  "text": "Hier noch das Sharepic mit Ortsangabe. ;)\nWir sehen uns am 25.08. auf der Wiese vor dem Kulturbahnhof (Musterstraße 24a, Gießen).  😁",
+  "image_urls": [
+    "https://cdn4.telesco.pe/file/ERFUNDEN-umwelt-83-1.jpg"
+  ],
+  "category": "termin",
+  "expected_events": [
+    {
+      "title": "Open-Air-Filmabend: Spurensuche - Wohin fließt das Geld?",
+      "start": "2026-08-25T20:30",
+      "end": null,
+      "location": "Wiese vor dem Kulturbahnhof, Musterstr. 24a, Gießen",
+      "rrule": null,
+      "from": "text+image"
+    }
+  ],
+  "notes": "ERFUNDEN (Nachbau mit gleicher Struktur). Nachtrag zu Post 81 (Original-Ankündigung, gleicher Termin): Datum und Ort im Text, Uhrzeit 20:30 und Filmtitel nur auf dem Sharepic. Erster Post der Spurensuche-Reihe 83 -> 84 (verschoben) -> 85 (neues Datum)."
+}

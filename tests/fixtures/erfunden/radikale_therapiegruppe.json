@@ -1,0 +1,20 @@
+{
+  "source_id": "beispielkanal",
+  "post_id": "101",
+  "permalink": "https://t.me/beispielkanal/101",
+  "posted_at": "2026-11-26T16:20:00+00:00",
+  "text": "Radikale Therapiegruppe 🧠✊\n\nWir sind eine selbstorganisierte Gruppe, die sich regelmäßig trifft, um über psychische Gesundheit, Vereinzelung und Leistungsdruck zu sprechen – solidarisch, ohne Therapeut*innen und ohne Hierarchien. Seit dem Frühjahr kommen wir zusammen und freuen uns immer über neue Gesichter.\n\nUnser nächstes Treffen ist am nächsten Donnerstag, 3.12., um 18:30 Uhr im Café Beispiel, Beispielstraße 1, Gießen.\n\nEine Anmeldung ist nicht nötig. Fragen gerne an [E-Mail].",
+  "image_urls": [],
+  "category": "regelmaessig_ein_datum",
+  "expected_events": [
+    {
+      "title": "Radikale Therapiegruppe",
+      "start": "2026-12-03T18:30",
+      "end": null,
+      "location": "Café Beispiel, Beispielstraße 1, Gießen",
+      "rrule": null,
+      "from": "text"
+    }
+  ],
+  "notes": "Erfunden. Regelmäßige Gruppe, aber nur EIN konkretes Datum: genau ein Event ohne RRULE. Der Post nennt keine Regel ('regelmäßig' ist keine). Veröffentlicht Do 26.11., 'nächsten Donnerstag' = 3.12."
+}

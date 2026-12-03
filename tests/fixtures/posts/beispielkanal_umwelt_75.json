@@ -1,0 +1,22 @@
+{
+  "source_id": "beispielkanal_umwelt",
+  "post_id": "75",
+  "permalink": "https://t.me/beispielkanal_umwelt/75",
+  "posted_at": "2025-10-08T07:23:04+00:00",
+  "text": "🌍 Nur noch 1 Tag!\nMorgen, Donnerstag, 9. Oktober 2025, um 19:30 Uhr erwartet euch in der Beispielhalle Gießen die Live-Show „Kipppunkt – Ein Abend über Mut“ – in Kooperation mit uns.\n\nBilder, Musik und Geschichten von Menschen, die heute schon anpacken – ein Abend, der Mut machen und verbinden will.\n\n🎟️ Der Eintritt ist frei – aber eine Ticketbuchung vorher ist nötig (mit kleiner Servicegebühr von 2,50 €).\n\n➡️ Sichere dir jetzt dein Ticket für morgen!\nhttps://tickets.example.org/kipppunkt-2025-10-09-19-30/\n\nWir freuen uns riesig auf euch! 💚",
+  "image_urls": [
+    "https://cdn4.telesco.pe/file/ERFUNDEN-umwelt-75-1.jpg"
+  ],
+  "category": "termin",
+  "expected_events": [
+    {
+      "title": "Kipppunkt - Ein Abend über Mut (Live-Show)",
+      "start": "2025-10-09T19:30",
+      "end": null,
+      "location": "Beispielhalle Gießen",
+      "rrule": null,
+      "from": "text+image"
+    }
+  ],
+  "notes": "ERFUNDEN (Nachbau mit gleicher Struktur). Erinnerung: 'Morgen, Donnerstag, 9. Oktober 2025' bei Post vom 08.10. Gleiche Veranstaltung wie die frühere Ankündigung in Post 73 (Dedupe-Fall)."
+}

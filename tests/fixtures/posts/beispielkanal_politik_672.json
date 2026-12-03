@@ -1,0 +1,22 @@
+{
+  "source_id": "beispielkanal_politik",
+  "post_id": "672",
+  "permalink": "https://t.me/beispielkanal_politik/672",
+  "posted_at": "2026-11-17T11:00:32+00:00",
+  "text": "",
+  "image_urls": [
+    "https://cdn4.telesco.pe/file/ERFUNDEN-politik-672-1.jpg"
+  ],
+  "category": "sharepic",
+  "expected_events": [
+    {
+      "title": "Vortrag und Diskussion: Wem gehört die Stadt?",
+      "start": "2026-11-19T19:00",
+      "end": null,
+      "location": "Kellerraum Beispiel 44, Gießen",
+      "rrule": null,
+      "from": "image"
+    }
+  ],
+  "notes": "ERFUNDEN (Nachbau mit gleicher Struktur). Post ohne Text; alles steht auf dem (erfundenen) Sharepic (Einlass 18:30, Beginn 19:00). Ein Text-Post 673 zum selben Vortrag folgt 3 Minuten später (Dedupe-Fall)."
+}

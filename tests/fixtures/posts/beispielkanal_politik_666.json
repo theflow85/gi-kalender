@@ -1,0 +1,11 @@
+{
+  "source_id": "beispielkanal_politik",
+  "post_id": "666",
+  "permalink": "https://t.me/beispielkanal_politik/666",
+  "posted_at": "2026-11-15T17:12:26+00:00",
+  "text": "❗️❗️Achtung geänderter Ort ❗️❗️\n\nStudierendenhaus am Beispielcampus\nMusterallee 25, 35394 Gießen",
+  "image_urls": [],
+  "category": "kein_termin",
+  "expected_events": [],
+  "notes": "ERFUNDEN (Nachbau mit gleicher Struktur). Antwort-Post (Änderungsmeldung 'geänderter Ort'); der zitierte Text der Antwort ist nicht Teil des Posttexts. Kein Datum, daher kein Event. Steht auch im HTML-Nachbau."
+}

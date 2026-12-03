@@ -1,0 +1,20 @@
+{
+  "source_id": "beispielkanal_politik",
+  "post_id": "677",
+  "permalink": "https://t.me/beispielkanal_politik/677",
+  "posted_at": "2026-11-22T11:04:01+00:00",
+  "text": "Via: Beispielreferat für Bildung\n\nIm Wintersemester bietet unser Referat wieder einen Lesekreis an,\nder sich mit Stadtgeschichte und Erinnerungskultur beschäftigt. Wir lesen kurze Texte über Orte, Straßennamen und Denkmäler und fragen, wer heute woran erinnert.\n  Bei jedem Treffen lesen wir einen kurzen Text und tauschen uns dann gemeinsam aus. Es gibt Tee und Kekse. Eigene Textvorschläge sind willkommen.\n\nAlle sind willkommen, wir setzen kein Vorwissen voraus.\n\nImmer jeden zweiten und vierten Mittwoch: 16 – 18 Uhr\n\nWir starten am Mittwoch den 25.November mit einem Text über die Geschichte des Marktplatzes\n\nTreffpunkt: Referatsraum B\n  Musterstraße 55 hinter dem Hauptgebäude",
+  "image_urls": [],
+  "category": "rrule",
+  "expected_events": [
+    {
+      "title": "Lesekreis Stadtgeschichte",
+      "start": "2026-11-25T16:00",
+      "end": "2026-11-25T18:00",
+      "location": "Referatsraum B, Musterstraße 55, Gießen",
+      "rrule": "FREQ=MONTHLY;BYDAY=2WE,4WE",
+      "from": "text"
+    }
+  ],
+  "notes": "ERFUNDEN (Nachbau mit gleicher Struktur). RRULE ausdrücklich genannt: 'Immer jeden zweiten und vierten Mittwoch'; erster Termin Mi 25.11. (laut Kalender der 4. Mittwoch)."
+}

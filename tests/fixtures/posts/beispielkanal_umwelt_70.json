@@ -1,0 +1,22 @@
+{
+  "source_id": "beispielkanal_umwelt",
+  "post_id": "70",
+  "permalink": "https://t.me/beispielkanal_umwelt/70",
+  "posted_at": "2025-07-09T06:05:09+00:00",
+  "text": "Zusammen mit der Initiative Saubere Ecke gibt es am kommenden Samstag eine Müllsammelaktion.\nLso geht's 15 Uhr am Imbiss Beispielgrill in der Innenstadt.\nWir freuen uns über viele helfende Hände.\n🙌😁",
+  "image_urls": [
+    "https://cdn4.telesco.pe/file/ERFUNDEN-umwelt-70-1.jpg"
+  ],
+  "category": "sharepic",
+  "expected_events": [
+    {
+      "title": "Müllsammelaktion",
+      "start": "2025-07-12T15:00",
+      "end": null,
+      "location": "Treffpunkt vor dem Imbiss Beispielgrill, Musterstraße 22, Gießen",
+      "rrule": null,
+      "from": "text+image"
+    }
+  ],
+  "notes": "ERFUNDEN (Nachbau mit gleicher Struktur). Relativ: 'am kommenden Samstag' (Post vom Mittwoch 09.07.); das exakte Datum 12.07. steht nur auf dem (erfundenen) Sharepic. Tippfehler 'Lso' wie im Original-Muster."
+}

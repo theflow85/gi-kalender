@@ -1,0 +1,22 @@
+{
+  "source_id": "beispielkanal_politik",
+  "post_id": "682",
+  "permalink": "https://t.me/beispielkanal_politik/682",
+  "posted_at": "2026-11-27T17:35:13+00:00",
+  "text": "Via: Offenes Plenum Beispiel\n\nDas nächste Plenum steht vor der Tür!\n\n📆 Mi. 02.12. 17:30 Uhr\n🏠 Nachbarschaftsraum\n      Musterweg 22\n\nWie organisieren wir uns als Nachbarschaft, und was können wir zum großen Aktionstag beitragen? Wie vernetzen wir uns mit anderen Gruppen?\n\nWir wollen uns erneut über die Planungen austauschen, denn der nächste große Aktionstag findet am 12.12. u.a. in einer Nachbarstadt statt.\n\nKommt vorbei und bringt eure Freund*innen mit! 🖤\nEs gibt Tee, Kaffee und vegane Snacks 🍪☕.",
+  "image_urls": [
+    "https://cdn4.telesco.pe/file/ERFUNDEN-politik-682-1.jpg"
+  ],
+  "category": "regelmaessig_ein_datum",
+  "expected_events": [
+    {
+      "title": "Offenes Plenum: Vorbereitung Aktionstag",
+      "start": "2026-12-02T17:30",
+      "end": null,
+      "location": "Nachbarschaftsraum, Musterweg 22, Gießen",
+      "rrule": null,
+      "from": "text+image"
+    }
+  ],
+  "notes": "ERFUNDEN (Nachbau mit gleicher Struktur). 'Das nächste Plenum' ist eine regelmäßige Gruppe, aber nur EIN Datum genannt: ein Event, keine RRULE. Der Aktionstag am 12.12. in einer Nachbarstadt ist nur Randinfo und kein Event."
+}

@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Manuelle Live-Probe der Extraktion: die 5 neuesten Posts je Quelle aus sources.yaml durch
+# Scrubber, LLM, Einstufung und Eskalation. Die Job-Summary ist öffentlich: Titel, Ort und
+# Permalink stehen dort nur für Events, die auch in einem öffentlichen Feed stünden (nicht
+# gesperrt, kein Opt-out, Quelle nicht pausiert, Karenzzeit abgelaufen); alle anderen nur als
+# Anzahl je Grund. Dafür liest die Probe state/optout.yaml (nur lesen, kein Commit; ohne die
+# Datei keine Titel). Ins Log kommen nur Zahlen, nie Posttexte.
+name: probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      per_source:
+        description: "Anzahl neuester Posts je Quelle"
+        default: "5"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Bei einer Nicht-Editable-Installation zeigt der Default nicht ins Repo.
+      SOURCES_PATH: ${{ github.workspace }}/sources.yaml
+      STATE_DIR: ${{ github.workspace }}/state
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Paket installieren
+        run: pip install '.[dev]'
+
+      # Nach pip install: PUSH_TOKEN liegt während der Installation nicht auf der Platte.
+      - name: State-Repo auschecken (nur lesen, für die Opt-out-Liste)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/gi-kalender-state
+          token: ${{ secrets.PUSH_TOKEN }}
+          path: state
+          persist-credentials: false
+
+      - name: Prompt-Test (erfundener Post, regelmäßige Gruppe mit einem Datum)
+        env:
+          GI_KALENDER_LIVE: "1"
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m pytest -q -p no:cacheprovider tests/test_extract_live.py
+
+      - name: Neueste Posts extrahieren
+        if: ${{ !cancelled() }}
+        env:
+          PER_SOURCE: ${{ inputs.per_source }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m gi_kalender.probe --per-source "${PER_SOURCE:-5}"

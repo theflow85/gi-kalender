@@ -1,0 +1,22 @@
+{
+  "source_id": "beispielkanal_umwelt",
+  "post_id": "72",
+  "permalink": "https://t.me/beispielkanal_umwelt/72",
+  "posted_at": "2025-08-18T19:47:57+00:00",
+  "text": "🎬 Open-Air-Filmabend: \"Das Beispielfeld – Wer erntet morgen?\" 🌍\n\nAm Dienstag, 26. August 2025, zeigen wir den Dokumentarfilm „Das Beispielfeld – Wer erntet morgen?“ unter freiem Himmel. Der Film einer unabhängigen Filmgruppe fragt, wie kleine Höfe in der Region in zehn Jahren arbeiten werden – und stellt Ideen von Solidarischer Landwirtschaft bis zu Saatgut-Tauschbörsen vor.\n\n🕒 Wann: Dienstag, 26.08.2025\n📍 Wo: Wiese am Beispielturm, Gießen\n🔄 Warum: Wir wollen wissen, welche Ideen schon heute funktionieren.\n\nKommt vorbei, schaut mit uns den Film und diskutiert mit! 🌱",
+  "image_urls": [
+    "https://cdn4.telesco.pe/file/ERFUNDEN-umwelt-72-1.jpg"
+  ],
+  "category": "termin",
+  "expected_events": [
+    {
+      "title": "Open-Air-Filmabend: Das Beispielfeld - Wer erntet morgen?",
+      "start": "2025-08-26T20:30",
+      "end": null,
+      "location": "Wiese am Beispielturm, Gießen",
+      "rrule": null,
+      "from": "text+image"
+    }
+  ],
+  "notes": "ERFUNDEN (Nachbau mit gleicher Struktur). Text nennt Datum und Ort, aber keine Uhrzeit; 20:30 Uhr steht auf dem Sharepic. Ohne Bild: ganztägig bzw. unsicher."
+}

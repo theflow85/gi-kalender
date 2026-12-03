@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Öffentliche Quellen für gi-kalender. Nur öffentliche Kanäle eintragen.
+#
+# Je Quelle optional:
+#   name:      Anzeigename (Titel des Kanal-Feeds kanal-<id>.ics, CATEGORIES der Events)
+#   kategorie: fasst Quellen zum Feed kategorie-<slug>.ics zusammen
+#   kuerzel:   Kürzel auf der Startseite (max. 5 Zeichen); Default aus dem Namen (FFF, LL, …)
+#   delay_min: Karenzzeit in Minuten (Default 0): Events aus jüngeren Posts erscheinen erst,
+#              wenn der Post so alt ist und dann noch existiert
+#   gesamtfeed: false = Termine nur im eigenen Feed kanal-<id>.ics (unsichere in
+#              kanal-<id>-unsicher.ics); nicht in giessen*.ics, Kategorie-Feeds, termine.json/
+#              termine.xml und der Terminliste; kein Dedupe mit anderen Quellen (Default true)
+#   paused:    true = Notbremse: Quelle wird nicht abgerufen, ihre Events verschwinden aus den
+#              Feeds (umkehrbar, nichts wird gelöscht)
+
+sources:
+  - id: linkeslebengi
+    type: telegram_public
+    username: linkeslebengi
+    name: Linkes Leben Gießen
+    kategorie: Politik
+  - id: fff_giessen
+    type: telegram_public
+    username: FFF_Giessen
+    name: FFF Gießen
+    kategorie: Klima/Umwelt
+  - id: kuechegiessen
+    type: telegram_public
+    username: kuechegiessen
+    name: Kü-Ché
+    kategorie: Soziales
+  - id: ccc_giessen
+    type: telegram_public
+    username: ccc_giessen
+    name: CCC Gießen
+    kategorie: Kultur
+  - id: ecstaticdancerheinmain
+    type: telegram_public
+    username: ecstaticdancerheinmain
+    name: Ecstatic Dance Rhein-Main
+    kategorie: Kultur
+    gesamtfeed: false
+  - id: widersetzengiessen
+    type: telegram_public
+    username: widersetzengiessen
+    name: Widersetzen Gießen
+    kategorie: Politik
+
+# @-Handles von Organisationen, die der PII-Scrubber NICHT entfernt.
+# Die Usernamen der Quellen oben sind automatisch erlaubt.
+public_handles: []
+
+output:
+  contact: https://github.com/theflow85/gi-kalender-feed/issues
+  # Öffentliche Adresse der Feeds (GitHub Pages), für die Abo-Links in index.html.
+  feed_url: https://theflow85.github.io/gi-kalender-feed/
+  # Landingpage: Suchmaschinen fernhalten (Default true) und Link zum Quellcode.
+  noindex: true
+  code_url: https://github.com/theflow85/gi-kalender
+  # Kategorien auf der Startseite zeigen (Filter, Kategorie-Feeds). Aus: nur Kanäle; die Feeds
+  # kategorie-<slug>.ics entstehen weiter, stehen aber nicht auf der Seite.
+  show_categories: false

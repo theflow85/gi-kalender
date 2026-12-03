@@ -1,0 +1,31 @@
+{
+  "source_id": "beispielkanal_umwelt",
+  "post_id": "85",
+  "permalink": "https://t.me/beispielkanal_umwelt/85",
+  "posted_at": "2026-08-28T08:09:03+00:00",
+  "text": "!! UM EINE WOCHE VERSCHOBEN!! NEUES DATUM 01.09.2026\n\nOpen Air Kino 📽️\nWir vom Beispielkanal Umwelt, nachbarschaft22 und Haus Beispiel freuen uns euch in diesem Kinosommer \"Spurensuche wohin fließt das Geld\" zu zeigen. Der Film begleitet eine kleine Gruppe, die nachverfolgt, wohin das Geld ihrer Stadt fließt. Was wir selbst tun können, Wollen wir im Anschluss diskutieren.\n\nEintritt frei, Verpflegung und Sitzgelegenheiten in Eigenregie mitbringen.\nFindet nur bei trockenem Wetter statt. 🌞\nWir freuen uns auf euch 😁",
+  "image_urls": [
+    "https://cdn4.telesco.pe/file/ERFUNDEN-umwelt-85-1.jpg"
+  ],
+  "category": "termin",
+  "expected_events": [
+    {
+      "title": "Open Air Kino: Spurensuche - Wohin fließt das Geld?",
+      "start": "2026-09-01",
+      "end": null,
+      "location": "Wiese vor dem Kulturbahnhof, Musterstr. 24a, Gießen",
+      "rrule": null,
+      "from": "text+image"
+    }
+  ],
+  "notes": "ERFUNDEN (Nachbau mit gleicher Struktur). Verschobener Termin: neues Datum 01.09.2026 (Text), keine Uhrzeit im Post (20:30 stand nur im Original-Post 81), Ort nur auf dem Sharepic. Zusätzlich Verschiebung des alten Termins: 'um eine Woche verschoben' vom 01.09. ergibt 25.08.",
+  "expected_cancellations": [
+    {
+      "kind": "verschoben",
+      "title": "Open Air Kino: Spurensuche wohin fließt das Geld",
+      "original_date": "2026-08-25",
+      "evidence": "UM EINE WOCHE VERSCHOBEN",
+      "from": "text"
+    }
+  ]
+}

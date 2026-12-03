@@ -1,0 +1,22 @@
+{
+  "source_id": "beispielkanal_umwelt",
+  "post_id": "84",
+  "permalink": "https://t.me/beispielkanal_umwelt/84",
+  "posted_at": "2026-08-25T13:24:35+00:00",
+  "text": "Wegen des Unwetters verschieben wir den Filmabend auf nächste Woche - wir melden uns, sobald das Datum feststeht.",
+  "image_urls": [
+    "https://cdn4.telesco.pe/file/ERFUNDEN-umwelt-84-1.jpg"
+  ],
+  "category": "absage",
+  "expected_events": [],
+  "notes": "ERFUNDEN (Nachbau mit gleicher Struktur). Verschiebung ohne neues Datum: kein Event, aber eine Verschiebung des Termins aus Post 83. Das Sharepic zeigt das alte Datum 25.08. unter einem Verschoben-Text: darf kein Event ergeben, liefert aber das alte Datum.",
+  "expected_cancellations": [
+    {
+      "kind": "verschoben",
+      "title": "Filmabend",
+      "original_date": "2026-08-25",
+      "evidence": "verschieben wir den Filmabend",
+      "from": "text"
+    }
+  ]
+}

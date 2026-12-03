@@ -1,0 +1,23 @@
+{
+  "source_id": "beispielkanal_umwelt",
+  "post_id": "76",
+  "permalink": "https://t.me/beispielkanal_umwelt/76",
+  "posted_at": "2025-11-08T08:35:16+00:00",
+  "text": "Vom Strand in die Stadt!\n\nPlastikmüll hinterlässt Spuren: Jedes Jahr landen Tonnen davon an Flüssen und Stränden. Eine erfundene Künstlergruppe hat angespültes Plastik gesammelt und daraus eine 4 Meter hohe Skulptur gebaut. Sie zeigt, was sonst unsichtbar bleibt: wie viel wir wegwerfen.\n\nDie Skulptur tourt durch 12 Städte und macht auch bei uns Station.\n\nWann?    08.11.2025, 13:30-16 Uhr\nWo?        Markt Gasse Ecke Lindenweg, Gießen",
+  "image_urls": [
+    "https://cdn4.telesco.pe/file/ERFUNDEN-umwelt-04.jpg",
+    "https://cdn4.telesco.pe/file/ERFUNDEN-umwelt-05.jpg"
+  ],
+  "category": "termin",
+  "expected_events": [
+    {
+      "title": "Plastik-Skulptur: Vom Strand in die Stadt",
+      "start": "2025-11-08T13:30",
+      "end": "2025-11-08T16:00",
+      "location": "Marktgasse Ecke Lindenweg, Gießen",
+      "rrule": null,
+      "from": "text+image"
+    }
+  ],
+  "notes": "ERFUNDEN (Nachbau mit gleicher Struktur). Zeitspanne '13:30-16 Uhr' mit Leerzeichen-Einrückung; Album mit 2 Bildern, das zweite (erfundene) bestätigt Datum, Zeit und Ort (Schreibweise 'Marktgasse' statt 'Markt Gasse'); 'tourt durch 12 Städte' ist kein weiterer Termin. Steht auch im HTML-Nachbau."
+}
